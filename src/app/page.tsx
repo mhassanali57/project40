@@ -1,103 +1,99 @@
-import Image from "next/image";
+// app/instagram/page.tsx
+"use client";
 
-export default function Home() {
+import React from "react";
+
+export const SITE_CONFIG = {
+  siteKey: "instagram",
+  title: "Instagram — Hassan",
+  heroTitle: "Welcome to Hassan's Instagram",
+  posts: [
+    {
+      author: "Hassan",
+      img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=600&q=80",
+      likes: 120,
+      comments: 15
+    },
+    {
+      author: "Hassan",
+      img: "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=600&q=80",
+      likes: 200,
+      comments: 30
+    },
+    {
+      author: "Hassan",
+      img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+      likes: 95,
+      comments: 8
+    }
+  ]
+};
+
+const Header: React.FC = () => (
+  <header className="bg-white border-b sticky top-0 z-50">
+    <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
+      <h1 className="text-2xl font-bold">Instagram Hassan</h1>
+      <input
+        type="text"
+        placeholder="Search Hassan"
+        className="px-3 py-2 border rounded-md w-1/3"
+      />
+      <div className="flex gap-6 text-xl">
+        <span>🏠</span>
+        <span>❤️</span>
+        <span>💬</span>
+        <span>👤</span>
+      </div>
+    </div>
+  </header>
+);
+
+const PostCard: React.FC<{
+  author: string;
+  img: string;
+  likes: number;
+  comments: number;
+}> = ({ author, img, likes, comments }) => (
+  <div className="bg-white border rounded-md mb-6">
+    <div className="px-4 py-2 font-bold">{author}</div>
+    <img src={img} alt={author} className="w-full object-cover" />
+    <div className="px-4 py-2">
+      <p className="font-medium">{likes} likes</p>
+      <p className="text-sm text-gray-600">View all {comments} comments</p>
+    </div>
+  </div>
+);
+
+const Feed: React.FC<{ config: typeof SITE_CONFIG }> = ({ config }) => (
+  <main className="flex justify-center bg-gray-50 py-10">
+    <div className="w-full max-w-2xl">
+      {config.posts.map((p, i) => (
+        <PostCard key={i} {...p} />
+      ))}
+    </div>
+  </main>
+);
+
+const Footer: React.FC = () => (
+  <footer className="bg-white border-t">
+    <div className="max-w-6xl mx-auto px-6 py-6 text-xs text-gray-500 flex flex-wrap gap-4 justify-center">
+      <a href="#">About</a>
+      <a href="#">Help</a>
+      <a href="#">API</a>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <p>© {new Date().getFullYear()} Instagram Hassan</p>
+    </div>
+  </footer>
+);
+
+export default function Page() {
+  const config = SITE_CONFIG;
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <Header />
+      <Feed config={config} />
+      <Footer />
     </div>
   );
 }
